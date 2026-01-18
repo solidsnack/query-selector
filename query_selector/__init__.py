@@ -33,7 +33,7 @@ be one of:
 
 """
 from collections import namedtuple
-import pkg_resources
+from importlib.resources import files
 import re
 
 import six
@@ -112,11 +112,13 @@ def group_queries(statements):
 def obtain_sql(source):
     if isinstance(source, tuple):
         pkg, name = source
-        return sqlparse.parse(pkg_resources.resource_stream(pkg, name))
+        return sqlparse.parse(files(pkg).joinpath(name).read_bytes())
     if isinstance(source, six.string_types):
         return sqlparse.parse(source)
     if isinstance(source, six.binary_type):
         return sqlparse.parse(source)
+
+    # Assume it is some kind of handle.
     with source as h:
         return sqlparse.parse(h.read())
 
