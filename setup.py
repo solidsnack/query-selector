@@ -4,12 +4,11 @@ from setuptools import setup
 
 
 conf = dict(name='query-selector',
-            version='0.99.4',
+            version='0.99.5',
             author='Jason Dusek',
             author_email='jason.dusek@gmail.com',
             url='https://github.com/solidsnack/query-selector',
-            install_requires=['oset',
-                              'six',
+            install_requires=['six',
                               'sqlparse',
                               'stackclimber'],
             setup_requires=['pytest-runner', 'setuptools'],

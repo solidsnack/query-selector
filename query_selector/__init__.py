@@ -36,7 +36,6 @@ from collections import namedtuple
 import pkg_resources
 import re
 
-from oset import oset
 import six
 import sqlparse
 from sqlparse.sql import Comment
@@ -123,8 +122,8 @@ def obtain_sql(source):
 
 
 def percent_expansions(text):
-    references = oset(param_reference.findall(text))
-    return [s.split('(')[1].split(')')[0] for s in references]
+    references = set(param_reference.findall(text))
+    return [s.split('(')[1].split(')')[0] for s in sorted(references)]
 
 
 # Recognize ``%(param)s`` style references specified by Python's DBI 2.0
